@@ -159,6 +159,11 @@ struct RoamApp: App {
 
 # ViewModels
 
+Next you will need to create a file called LocationViewModel.swift
+
+What this does is create a list of locations, we call @MainActor because this will update the screen and needs to be on the main thread.
+
+This code below references two other pieces of code which I will show and explain below. The code I am referring to is LocationData and the function addLocationItem.
 
 ```swift
 import Foundation
@@ -175,3 +180,29 @@ class LocationViewModel: ObservableObject {
 }
 ```
 
+## Data files
+
+```swift
+import Foundation
+import GooglePlaces
+
+struct LocationData: Identifiable, Codable {
+    var id = UUID()
+    var name: String?
+    var latitude: Double
+    var longitude: Double
+    var date = Date()
+    var imageUrl: String?
+}
+```
+
+```swift
+import Foundation
+
+struct ImageData: Identifiable, Codable {
+    var id = UUID()
+    var locationId: UUID
+    var url: String
+    var filename: String
+} 
+```
