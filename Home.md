@@ -10,3 +10,12 @@ Adding CoreLocation features to your IOS apps is a pretty seamless process. Let'
 - Lastly, we will be using Google Places API (new) and their nearby search feature https://developers.google.com/maps/documentation/places/ios-sdk/nearby-search.
 
 
+## Steps
+
+1. ### Adding permissions
+
+Once you've created your empty project in Xcode you will need to go to Settings -> info. Press the + next to Bundle name, and insert Privacy - Location When In Use Usage Description. Once you've done that there will be a string value to the right that asks for the text that displays to the user when asking permission. This is basically telling the user why you need their permission, make sure this is convincing because if they say no you won't be able to get their location. 
+
+
+<img width="927" alt="Screenshot 2025-04-18 at 8 20 29 PM" src="https://github.com/user-attachments/assets/2ed31fcf-da45-4377-bf66-6e0d89cc02a4" />
+
