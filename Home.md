@@ -29,6 +29,23 @@ Google has good documentation for creating a Google Cloud project. https://devel
 
 **Once you have your account set up you will want to enable Places API (new)**
 
-They will give you an API key which i will show you where to store later.
-
 <img width="1440" alt="Screenshot 2025-04-18 at 8 43 06 PM" src="https://github.com/user-attachments/assets/81c84c95-259e-4bf7-bd57-681c0fac70a5" />
+
+They will give you an API key which I will show you where to store later.
+
+After creating your Firebase project, download the `GoogleService-Info.plist` file and add it to your project by dragging it into your Xcode project navigator.
+
+### Setting up Firebase dependancies
+
+Next, add the Firebase dependencies to your project using Swift Package Manager:
+1. Go to File -> Add Packages...
+2. Enter the Firebase iOS SDK URL: https://github.com/firebase/firebase-ios-sdk
+3. Select the Firebase products you need: FirebaseFirestore and FirebaseStorage
+
+### Setting up Google Places SDK dependencies
+
+Add the Google Places SDK to your project using Swift Package Manager:
+1. Go to File -> Add Packages...
+2. Enter the Google Places SDK URL: https://github.com/googlemaps/google-maps-ios-utils
+3. Select the GooglePlaces package
+
