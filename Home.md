@@ -40,7 +40,7 @@ After creating your Firebase project, download the `GoogleService-Info.plist` fi
 Next, add the Firebase dependencies to your project using Swift Package Manager:
 1. Go to File -> Add Packages...
 2. Enter the Firebase iOS SDK URL: https://github.com/firebase/firebase-ios-sdk
-3. Select the Firebase products you need: FirebaseFirestore and FirebaseStorage
+3. Select the Firebase products you need: FirebaseFirestore and FirebaseStorage set the targets of those two for your app name.
 
 ### Setting up Google Places SDK dependencies
 
@@ -49,3 +49,32 @@ Add the Google Places SDK to your project using Swift Package Manager:
 2. Enter the Google Places SDK URL: https://github.com/googlemaps/google-maps-ios-utils
 3. Select the GooglePlaces package
 
+```swift
+import SwiftUI
+import GooglePlaces
+import Firebase
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        GMSPlacesClient.provideAPIKey("YOUR API KEY")
+        FirebaseApp.configure()
+        print("AppDelegate's didFinishLaunchingWithOptions is running")
+        return true
+    }
+
+}
+@main
+struct RoamApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @StateObject private var locationManager = LocationManager()
+    @StateObject private var locationViewModel = LocationViewModel()
+    
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .environmentObject(locationManager)
+                .environmentObject(locationViewModel)
+        }
+    }
+}
+
+```
