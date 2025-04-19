@@ -51,7 +51,8 @@ Add the Google Places SDK to your project using Swift Package Manager:
 
 # Adding the code
 
-### First you need to add the location manager. 
+## Managers. 
+Here is where you create your location manager.
 
 Create a file called LocationManager.swift
 
@@ -136,6 +137,8 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 }
 ```
 
+Make sure to add this below to actually call the initialization. **RoamApp is just my version, yours will be named differently**
+
 ```swift
 @main
 struct RoamApp: App {
@@ -155,3 +158,20 @@ struct RoamApp: App {
 ```
 
 # ViewModels
+
+
+```swift
+import Foundation
+
+@MainActor
+class LocationViewModel: ObservableObject {
+    @Published var locations: [LocationData] = []
+
+    func addLocationItem(location: LocationData) {
+        Task {
+            await addLocation(location: location)
+        }
+    }
+}
+```
+
