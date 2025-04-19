@@ -221,6 +221,8 @@ This is the next thing that is referenced in the LocationViewModel code.
 
 What this does is create the functions that you use in your view to save the data that is passed in.
 
+### Create a file called FireBaseHelper.swift and ent
+
 ```swift
 import FirebaseFirestore
 import Foundation
@@ -347,6 +349,7 @@ func deleteLocation(location: LocationData) async {
 This code below calls the google places api and returns a list of places nearby.
 In my implementation I only use the first item in the list as that is the closest place to your location.
 
+### This code would be inside of your view, called by an action.
 ```swift
 private func fetchNearbyPlace(location: CLLocation) async -> (String?, String?) {
         return await withCheckedContinuation { continuation in
@@ -403,4 +406,26 @@ private func fetchNearbyPlace(location: CLLocation) async -> (String?, String?) 
             }
         }
     }
+```
+
+
+
+## Using FireBaseHelper functions to save a location to firebase
+
+### This would be inside your 
+
+```swift
+private func saveLocationWithImage(location: CLLocation) async {
+        let (placeName, _) = await fetchNearbyPlace(location: location)
+        let locationUUID = UUID()
+        let tempLocation = LocationData(
+            id: locationUUID, 
+            name: placeName, 
+            latitude: location.coordinate.latitude, 
+            longitude: location.coordinate.longitude, 
+            date: Date(),
+            imageUrl: imageUrl
+        )
+        await addLocation(location: tempLocation)
+}
 ```
