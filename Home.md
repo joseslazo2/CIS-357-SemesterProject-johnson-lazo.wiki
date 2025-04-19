@@ -51,7 +51,9 @@ Add the Google Places SDK to your project using Swift Package Manager:
 
 # Adding the code
 
-## First you need to add the location manager. 
+### First you need to add the location manager. 
+
+Create a file called LocationManager.swift
 
 What the location manager does is bridge your app and the device's GSP/location services.
 
@@ -112,6 +114,13 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
 }
 ```
 
+
+### In your app file, which will be called YOUR_PROJECT_NAMEApp.swift, 
+
+Add this code, **Here is where you include your API key from google places**
+
+What this does it initialize Google Places and Firebase.
+
 ```swift
 import SwiftUI
 import GooglePlaces
@@ -125,6 +134,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     }
 
 }
+```
+
+```swift
 @main
 struct RoamApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
