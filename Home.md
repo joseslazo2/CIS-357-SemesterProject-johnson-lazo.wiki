@@ -24,3 +24,11 @@ Once you've created your empty project in Xcode you will need to go to Settings 
 Firebase has a very in depth guide on how to get started with creating an account. https://firebase.google.com/docs/ios/setup
 
 **We are using Firestore Database and Storage**
+
+Google has good documentation for creating a Google Cloud project. https://developers.google.com/maps/documentation/places/ios-sdk/cloud-setup
+
+**Once you have your account set up you will want to enable Places API (new)**
+
+They will give you an API key which i will show you where to store later.
+
+<img width="1440" alt="Screenshot 2025-04-18 at 8 43 06 PM" src="https://github.com/user-attachments/assets/81c84c95-259e-4bf7-bd57-681c0fac70a5" />
