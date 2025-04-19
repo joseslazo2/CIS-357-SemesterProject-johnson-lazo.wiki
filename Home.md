@@ -182,6 +182,10 @@ class LocationViewModel: ObservableObject {
 
 ## Data files
 
+The first file you need to create is LocationData.swift
+What this file does is take in the data from the location manager (the name comes from google places api) and put it into a codable struct that can be accessed in a list which is the first piece of code I referenced just above this.
+
+This is stored in Firebase Firestore
 ```swift
 import Foundation
 import GooglePlaces
@@ -196,6 +200,9 @@ struct LocationData: Identifiable, Codable {
 }
 ```
 
+The second file you need to create is ImageData.swift
+
+What this is used for is the returned photo metadata from the google places api. This is what is stored in firebase Storage
 ```swift
 import Foundation
 
