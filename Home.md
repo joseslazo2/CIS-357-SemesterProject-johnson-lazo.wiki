@@ -19,3 +19,8 @@ Once you've created your empty project in Xcode you will need to go to Settings 
 
 <img width="927" alt="Screenshot 2025-04-18 at 8 20 29 PM" src="https://github.com/user-attachments/assets/2ed31fcf-da45-4377-bf66-6e0d89cc02a4" />
 
+2. ### Creating an account in FireBase and Google Places API (new)
+
+Firebase has a very in depth guide on how to get started with creating an account. https://firebase.google.com/docs/ios/setup
+
+**We are using Firestore Database and Storage**
