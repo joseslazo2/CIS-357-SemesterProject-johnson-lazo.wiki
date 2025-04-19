@@ -50,8 +50,15 @@ Add the Google Places SDK to your project using Swift Package Manager:
 3. Select the GooglePlaces package
 
 # Adding the code
+
+## First you need to add the location manager. 
+
+What the location manager does is bridge your app and the device's GSP/location services.
+
+A useful tutorial I found to help (which my code is based on) https://www.andyibanez.com/posts/using-corelocation-with-swiftui/
+
 ```swift
-mport CoreLocation
+import CoreLocation
 
 
 class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
