@@ -219,9 +219,9 @@ struct ImageData: Identifiable, Codable {
 
 This is the next thing that is referenced in the LocationViewModel code.
 
-What this does is create the functions that you use in your view to save the data that is passed in.
+What this does is create the functions that you use in your view to handle the data that is passed in.
 
-### Create a file called FireBaseHelper.swift and ent
+### Create a file called FireBaseHelper.swift
 
 ```swift
 import FirebaseFirestore
@@ -429,3 +429,29 @@ private func saveLocationWithImage(location: CLLocation) async {
         await addLocation(location: tempLocation)
 }
 ```
+
+
+## Retrieving your locations from FireBase
+
+
+
+You need to import your LocationViewModel which has your listed data.
+
+```swift
+    @EnvironmentObject var viewModel: LocationViewModel
+```
+
+The code below accesses the list of saved LocationData items stored in your viewModel
+
+```swift
+            List {
+                ForEach(viewModel.locations) { locationItem in
+                       Text(locationItem.name ?? "error getting name")
+                       Text("Date: \(formatDate(locationItem.date))")
+                }
+            }
+
+```
+
+Following these steps should get you a functional Xcode app that gets your location data, stores it in firebase, and is callable. 
+Thanks :)
