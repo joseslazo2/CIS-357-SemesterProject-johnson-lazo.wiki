@@ -412,7 +412,7 @@ private func fetchNearbyPlace(location: CLLocation) async -> (String?, String?) 
 
 ## Using FireBaseHelper functions to save a location to firebase
 
-### This would be inside your 
+### This calls the function listed above and saves the location returned into your firebase.
 
 ```swift
 private func saveLocationWithImage(location: CLLocation) async {
