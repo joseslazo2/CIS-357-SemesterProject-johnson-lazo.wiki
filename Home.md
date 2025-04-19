@@ -341,3 +341,66 @@ func deleteLocation(location: LocationData) async {
     }
 }
 ```
+
+
+## Calling the google places api
+This code below calls the google places api and returns a list of places nearby.
+In my implementation I only use the first item in the list as that is the closest place to your location.
+
+```swift
+private func fetchNearbyPlace(location: CLLocation) async -> (String?, String?) {
+        return await withCheckedContinuation { continuation in
+            let circularLocationRestriction = GMSPlaceCircularLocationOption(
+                CLLocationCoordinate2DMake(location.coordinate.latitude, location.coordinate.longitude),
+                30
+            )
+            let placeProperties = [GMSPlaceProperty.name, GMSPlaceProperty.photos].map { $0.rawValue }
+            let request = GMSPlaceSearchNearbyRequest(
+                locationRestriction: circularLocationRestriction,
+                placeProperties: placeProperties
+            )
+            
+            GMSPlacesClient.shared().searchNearby(with: request) { results, error in
+                if let error = error {
+                    print("Error searching nearby places: \(error.localizedDescription)")
+                    continuation.resume(returning: (nil, nil))
+                    return
+                }
+                
+                DispatchQueue.main.async {
+                    self.placeResults = results ?? []
+                }
+
+                // Get the first photo metadata if available
+                if let photoMetadata = results?.first?.photos?.first {
+                    print("Found photo metadata, fetching photo...")
+                    let fetchPhotoRequest = GMSFetchPhotoRequest(photoMetadata: photoMetadata, maxSize: CGSizeMake(4800, 4800))
+                    GMSPlacesClient.shared().fetchPhoto(with: fetchPhotoRequest, callback: {
+                        (photoImage: UIImage?, error: Error?) in
+                        if let error = error {
+                            print("Error fetching photo: \(error.localizedDescription)")
+                            continuation.resume(returning: (results?.first?.name, nil))
+                            return
+                        }
+                        
+                        guard let photoImage = photoImage else {
+                            print("No photo returned from Google Places")
+                            continuation.resume(returning: (results?.first?.name, nil))
+                            return
+                        }
+                        
+                        print("Successfully fetched photo of size: \(photoImage.size)")
+                        DispatchQueue.main.async {
+                            self.currentPhoto = photoImage
+                        }
+                        
+                        continuation.resume(returning: (results?.first?.name, nil))
+                    })
+                } else {
+                    print("No photo metadata available for this place")
+                    continuation.resume(returning: (results?.first?.name, nil))
+                }
+            }
+        }
+    }
+```
